@@ -16,10 +16,44 @@ dist-ssr
 .next/
 out/
 
+# Environment variables - NEVER commit!
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+
 # PM2 logs
 frontend/logs/
 
-# Editor directories and files
+# Uploads directory (keep .gitkeep)
+uploads/*
+!uploads/.gitkeep
+
+# Database
+*.sql
+*.sql.gz
+
+# Sensitive files
+*.pem
+*.key
+*.crt
+
+# Vendor
+vendor/
+composer.lock
+
+# Backups
+*.backup
+*.bak
+
+# Cache
+.cache/
+.eslintcache
+.jest_cache/
+
+# IDE directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -29,3 +63,14 @@ frontend/logs/
 *.njsproj
 *.sln
 *.sw?
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temporary files
+tmp/
+temp/

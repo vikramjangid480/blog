@@ -32,7 +32,6 @@ export async function getServerSideProps({ params, query }) {
       }
     }
   } catch (error) {
-    console.error('Error in getServerSideProps:', error)
     return {
       props: {
         initialData: {

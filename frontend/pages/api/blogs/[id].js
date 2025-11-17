@@ -28,8 +28,6 @@ export default async function handler(req, res) {
     // Build the URL for the backend API
     const url = `${BACKEND_URL}/api/blogs/${encodeURIComponent(id)}`
     
-    console.log('Forwarding ID request to backend:', url)
-    
     // Forward the request to the backend
     const backendResponse = await axios({
       method: 'GET',
@@ -38,9 +36,6 @@ export default async function handler(req, res) {
       withCredentials: true,
       validateStatus: () => true // Don't throw on HTTP errors
     })
-    
-    console.log('Backend response status:', backendResponse.status)
-    console.log('Backend response data:', backendResponse.data)
     
     // Forward response headers (especially Set-Cookie)
     Object.keys(backendResponse.headers).forEach(key => {
@@ -53,7 +48,6 @@ export default async function handler(req, res) {
     res.status(backendResponse.status).json(backendResponse.data)
     
   } catch (error) {
-    console.error('Blog ID API proxy error:', error)
     res.status(500).json({ 
       success: false, 
       error: 'Internal proxy error',

@@ -1,36 +1,35 @@
 <?php
-// Simple PHP development server script
-// This script provides a basic routing mechanism for the API endpoints
+/**
+ * ⚠️  DEVELOPMENT SERVER ONLY
+ * Used only with: php -S 127.0.0.1:8000 server.php
+ * 
+ * FOR PRODUCTION:
+ * Use Nginx/Apache as web server
+ * This file is NOT needed in production
+ * All environment-based configuration is in config.php
+ */
+
+// Load environment configuration
+require_once 'config.php';
 
 $requestUri = $_SERVER['REQUEST_URI'];
 $requestMethod = $_SERVER['REQUEST_METHOD'];
 
-// Log request details
-error_log("Received {$requestMethod} request for: {$requestUri}");
-
-// Remove query string from URI
-$uri = parse_url($requestUri, PHP_URL_PATH);
-error_log("Parsed URI: {$uri}");
-
-// Handle CORS for all requests
-// Allow specific origin for credentials support
-$allowed_origins = [
-    'http://localhost:5173', 
-    'http://localhost:3000'
-];
+// Handle CORS using environment-configured allowed origins
+$allowedOrigins = explode(',', getenv('ALLOWED_ORIGINS') ?? 'http://localhost:3000,http://127.0.0.1:3000');
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$allowedOrigins = array_map('trim', $allowedOrigins);
 
-// For e2b.dev sandbox, allow the frontend URL
-if (strpos($origin, 'e2b.dev') !== false && strpos($origin, '5173-') !== false) {
+if (in_array($origin, $allowedOrigins, true)) {
     header("Access-Control-Allow-Origin: $origin");
-} elseif (in_array($origin, $allowed_origins)) {
-    header("Access-Control-Allow-Origin: $origin");
+    header("Access-Control-Allow-Credentials: true");
 } else {
-    header("Access-Control-Allow-Origin: http://localhost:5173");
+    header("Access-Control-Allow-Origin: " . $allowedOrigins[0]);
 }
-header("Access-Control-Allow-Credentials: true");
-header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+
+header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS, PATCH");
 header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
+header("Content-Type: application/json");
 
 // Handle preflight OPTIONS request
 if ($requestMethod === 'OPTIONS') {
@@ -49,22 +48,12 @@ if ($uri === '/api/blogs' ||
         $_GET['slug'] = urldecode($matches[1]);
     }
     
-    // Use test version when database is not available
-    if (file_exists('getBlogs_test.php')) {
-        require_once 'getBlogs_test.php';
-    } else {
-        require_once 'getBlogs.php';
-    }
+    require_once 'getBlogs.php';
 } else {
     switch ($uri) {
     
     case '/api/categories':
-        // Use test version when database is not available
-        if (file_exists('getCategories_test.php')) {
-            require_once 'getCategories_test.php';
-        } else {
-            require_once 'getCategories.php';
-        }
+        require_once 'getCategories.php';
         break;
     
     case '/api/banner':
@@ -72,21 +61,11 @@ if ($uri === '/api/blogs' ||
         break;
     
     case '/api/admin/blogs':
-        // Use test version when database is not available
-        if (file_exists('addBlog_test.php')) {
-            require_once 'addBlog_test.php';
-        } else {
-            require_once 'addBlog.php';
-        }
+        require_once 'addBlog.php';
         break;
     
     case '/api/auth/login':
-        // Use test version when database is not available
-        if (file_exists('login_test.php')) {
-            require_once 'login_test.php';
-        } else {
-            require_once 'login.php';
-        }
+        require_once 'login.php';
         break;
     
     case '/api/admin/banners':

@@ -41,7 +41,6 @@ export default async function handler(req, res) {
     res.status(backendResponse.status).json(backendResponse.data)
     
   } catch (error) {
-    console.error('Blogs API proxy error:', error)
     res.status(500).json({ 
       success: false, 
       error: 'Internal proxy error',

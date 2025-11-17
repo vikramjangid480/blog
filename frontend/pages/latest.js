@@ -23,7 +23,6 @@ const LatestArticlesPage = () => {
       setLatestBlogs(response.blogs || [])
     } catch (err) {
       setError('Failed to load latest articles. Please try again later.')
-      console.error('Error fetching latest blogs:', err)
     } finally {
       setLoading(false)
     }

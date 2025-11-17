@@ -29,15 +29,9 @@ export async function getServerSideProps({ params }) {
   const { slug } = params;
 
   try {
-    console.log("Fetching blog with slug:", slug);
     const response = await blogAPI.getBlogBySlug(slug);
 
-    console.log("API Response:", response);
-
     if (response && response.blog) {
-      console.log("Blog data found:", response.blog);
-      console.log("Related books in SSR:", response.blog.related_books);
-      console.log("Related blogs in SSR:", response.blog.related_blogs);
       return {
         props: {
           initialBlog: response.blog,
@@ -46,7 +40,6 @@ export async function getServerSideProps({ params }) {
       };
     } else {
       const errorMsg = "Failed to load blog post";
-      console.error(errorMsg, response);
       return {
         props: {
           error: errorMsg,
@@ -56,7 +49,6 @@ export async function getServerSideProps({ params }) {
       };
     }
   } catch (error) {
-    console.error("Error fetching blog:", error);
     const errorMsg =
       error.response?.data?.error ||
       error.message ||
@@ -111,39 +103,33 @@ function BlogDetailPage({
       setError(null);
 
       const response = await blogAPI.getBlogBySlug(slug);
-      console.log("Blog response with related books:", response);
 
       setBlog(response.blog);
 
       // Set related books from the response
       if (response.blog && response.blog.related_books) {
-        console.log("Related books found:", response.blog.related_books);
         setRelatedBooks(
           Array.isArray(response.blog.related_books)
             ? response.blog.related_books
             : []
         );
       } else {
-        console.log("No related books found in response");
         setRelatedBooks([]);
       }
 
       // Set related articles/blogs from the response
       if (response.blog && response.blog.related_blogs) {
-        console.log("Related blogs found:", response.blog.related_blogs);
         setRelatedArticles(
           Array.isArray(response.blog.related_blogs)
             ? response.blog.related_blogs
             : []
         );
       } else {
-        console.log("No related blogs found in response");
         setRelatedArticles([]);
       }
 
       setLoading(false);
     } catch (err) {
-      console.error("Error fetching blog detail:", err);
       if (err.status === 404) {
         setError("Blog post not found");
       } else {
@@ -222,7 +208,7 @@ function BlogDetailPage({
       setCopySuccess(true);
       setTimeout(() => setCopySuccess(false), 2000);
     } catch (err) {
-      console.error("Failed to copy: ", err);
+      // Copy error handled silently
     }
   };
 

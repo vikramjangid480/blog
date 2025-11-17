@@ -23,7 +23,6 @@ const CategoryFilter = ({ onCategorySelect, selectedCategory }) => {
       setCategories(response.categories || [])
     } catch (err) { 
       setError('Failed to load categories')
-      console.error('Error fetching categories:', err)
     } finally {
       setLoading(false)
     }

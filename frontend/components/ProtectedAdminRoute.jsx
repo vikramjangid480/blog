@@ -21,8 +21,7 @@ const ProtectedAdminRoute = () => {
 
   // Handle login success
   const handleLoginSuccess = (userData) => {
-    // The auth context will automatically update the state
-    console.log('Login successful:', userData)
+    // Auth context automatically updates state
   }
 
   // If not authenticated, show login form

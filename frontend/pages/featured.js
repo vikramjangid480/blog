@@ -23,7 +23,6 @@ const FeaturedArticlesPage = () => {
       setFeaturedBlogs(response.blogs || [])
     } catch (err) {
       setError('Failed to load featured articles. Please try again later.')
-      console.error('Error fetching featured blogs:', err)
     } finally {
       setLoading(false)
     }

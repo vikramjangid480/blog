@@ -31,7 +31,6 @@ export const AuthProvider = ({ children }) => {
         setUser(null)
       }
     } catch (error) {
-      console.error('Auth check error:', error)
       setUser(null)
     }
     setLoading(false)
@@ -48,7 +47,6 @@ export const AuthProvider = ({ children }) => {
         return { success: false, message: response.message || 'Login failed' }
       }
     } catch (error) {
-      console.error('Login error:', error)
       return { success: false, message: error.message || 'Login failed' }
     }
   }
@@ -57,7 +55,7 @@ export const AuthProvider = ({ children }) => {
     try {
       await authAPI.logout()
     } catch (error) {
-      console.error('Logout error:', error)
+      // Error handled silently
     }
     setUser(null)
     localStorage.removeItem('boganto_admin_user')

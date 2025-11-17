@@ -1,12 +1,7 @@
 import axios from 'axios'
 
 // API base URL with fallback
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000';
-
-// Log the API base URL in development
-if (process.env.NODE_ENV !== 'production') {
-  console.log('Using API base URL:', API_BASE_URL)
-}
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://boganto.com';
 
 // Create axios instance
 const api = axios.create({
@@ -21,11 +16,9 @@ const api = axios.create({
 // Request interceptor
 api.interceptors.request.use(
   (config) => {
-    console.log('Making request to:', config.method.toUpperCase(), config.baseURL + config.url)
     return config
   },
   (error) => {
-    console.error('Request error:', error)
     return Promise.reject(error)
   }
 )
@@ -33,7 +26,6 @@ api.interceptors.request.use(
 // Response interceptor
 api.interceptors.response.use(
   (response) => {
-    console.log('Received response from:', response.config.url, 'Status:', response.status)
     return response.data
   },
   (error) => {
@@ -45,10 +37,6 @@ api.interceptors.response.use(
       })
     }
     
-    console.error('API Error for URL:', error.config?.url)
-    console.error('Status:', error.response?.status)
-    console.error('Response data:', error.response?.data)
-    console.error('Error message:', error.message)
     return Promise.reject(error.response?.data || error)
   }
 )
@@ -67,21 +55,13 @@ export const blogAPI = {
   
   // Get single blog by ID
   getBlogById: (id) => {
-    console.log('Making API request for blog ID:', id);
     const url = `/api/blogs/${id}`;
-    console.log('Full request URL:', API_BASE_URL + url);
     return api.get(url).then(response => {
-      console.log('API response for blog:', response);
       if (!response || !response.blog) {
         throw new Error('Invalid blog response format');
       }
       return response;
     }).catch(error => {
-      console.error('API error for blog:', error);
-      if (error.response) {
-        console.error('Response status:', error.response.status);
-        console.error('Response data:', error.response.data);
-      }
       throw error;
     });
   },
