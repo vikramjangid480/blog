@@ -1,12 +1,86 @@
-# React + Vite
+# Boganto Blog - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Next.js-based frontend for Boganto Blog platform.
 
-Currently, two official plugins are available:
+## 🚀 Quick Start
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+# Install dependencies
+npm install
 
-## Expanding the ESLint configuration
+# Development server (port 5173)
+npm run dev
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# Production build
+npm run build
+
+# Start production server (port 3000)
+npm start
+
+# Lint code
+npm run lint
+```
+
+## 📁 Project Structure
+
+```
+frontend/
+├── components/          # React components
+├── contexts/           # React contexts (Auth, etc.)
+├── pages/              # Next.js pages and API routes
+├── public/             # Static assets
+├── styles/             # CSS stylesheets
+├── utils/              # Utility functions
+├── next.config.js      # Next.js configuration
+└── tailwind.config.js  # Tailwind CSS configuration
+```
+
+## ⚙️ Configuration
+
+### Environment Variables
+
+Create `.env` file:
+
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+NODE_ENV=development
+```
+
+### Base Path Configuration
+
+The app is configured to serve from `/blog` path. Modify `next.config.js` if needed.
+
+## 🔧 Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Create production build
+- `npm start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run postbuild` - Generate sitemap
+
+## 📚 Tech Stack
+
+- **Framework**: Next.js 13
+- **UI Library**: React 18
+- **Styling**: Tailwind CSS
+- **HTTP Client**: Axios
+- **Icons**: Lucide React
+- **SEO**: next-sitemap
+
+## 🔍 Key Features
+
+- Server-side rendering (SSR)
+- Static site generation (SSG)
+- API routes
+- Image optimization
+- SEO optimization
+- Responsive design
+
+## 📝 Notes
+
+- Default development port: 5173
+- Default production port: 3000
+- Base path: `/blog`
+- Requires backend API running
+
+For more information, see [main README](../README.md)
